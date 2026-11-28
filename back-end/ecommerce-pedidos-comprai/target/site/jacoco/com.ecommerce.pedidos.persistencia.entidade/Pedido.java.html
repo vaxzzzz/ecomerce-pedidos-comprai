@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Pedido.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ecommerce-pedidos-comprai</a> &gt; <a href="index.source.html" class="el_package">com.ecommerce.pedidos.persistencia.entidade</a> &gt; <span class="el_source">Pedido.java</span></div><h1>Pedido.java</h1><pre class="source lang-java linenums">package com.ecommerce.pedidos.persistencia.entidade;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name=&quot;pedidos&quot;)
+public class Pedido {
+<span class="nc" id="L12">    public enum Situacao { RECEBIDO, EM_PREPARACAO, ENVIADO, ENTREGUE, CANCELADO }</span>
+<span class="nc" id="L13">    public enum Pagamento { PIX, CARTAO_CREDITO, BOLETO }</span>
+    @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
+    @Column(nullable=false,unique=true,length=24) private String codigo;
+    @ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name=&quot;cliente_id&quot;,nullable=false,foreignKey=@ForeignKey(name=&quot;fk_pedido_cliente&quot;)) private Cliente cliente;
+<span class="nc" id="L17">    @OneToMany(mappedBy=&quot;pedido&quot;,cascade=CascadeType.ALL,orphanRemoval=true) private List&lt;ItemPedido&gt; itens=new ArrayList&lt;&gt;();</span>
+    @Column(nullable=false,precision=10,scale=2) private BigDecimal subtotal;
+    @Column(nullable=false,precision=10,scale=2) private BigDecimal frete;
+    @Column(nullable=false,precision=10,scale=2) private BigDecimal total;
+    @Enumerated(EnumType.STRING) @Column(name=&quot;forma_pagamento&quot;,nullable=false,length=24) private Pagamento formaPagamento;
+<span class="nc" id="L22">    @Enumerated(EnumType.STRING) @Column(nullable=false,length=24) private Situacao situacao=Situacao.RECEBIDO;</span>
+    @Column(nullable=false,updatable=false) private Instant criadoEm;
+<span class="nc" id="L24">    protected Pedido(){}</span>
+<span class="nc" id="L25">    public Pedido(String codigo,Cliente cliente,Pagamento pagamento,BigDecimal frete){this.codigo=codigo;this.cliente=cliente;this.formaPagamento=pagamento;this.frete=frete;this.subtotal=BigDecimal.ZERO;this.total=frete;}</span>
+<span class="nc" id="L26">    public void adicionarItem(ItemPedido item){itens.add(item);item.definirPedido(this);}</span>
+<span class="nc" id="L27">    public void fecharValores(){this.subtotal=itens.stream().map(ItemPedido::getSubtotal).reduce(BigDecimal.ZERO,BigDecimal::add);this.total=subtotal.add(frete);}</span>
+<span class="nc bnc" id="L28" title="All 2 branches missed.">    @PrePersist void aoCriar(){if(criadoEm==null)criadoEm=Instant.now();}</span>
+<span class="nc" id="L29">    public Long getId(){return id;} public String getCodigo(){return codigo;} public Cliente getCliente(){return cliente;} public List&lt;ItemPedido&gt; getItens(){return itens;} public BigDecimal getSubtotal(){return subtotal;} public BigDecimal getFrete(){return frete;} public BigDecimal getTotal(){return total;} public Pagamento getFormaPagamento(){return formaPagamento;} public Situacao getSituacao(){return situacao;} public Instant getCriadoEm(){return criadoEm;}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

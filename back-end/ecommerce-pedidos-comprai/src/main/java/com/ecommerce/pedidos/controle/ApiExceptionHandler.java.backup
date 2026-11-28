@@ -1,0 +1,18 @@
+package com.ecommerce.pedidos.controle;
+import com.ecommerce.pedidos.servico.RecursoNaoEncontradoException;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
+import jakarta.validation.ConstraintViolationException;
+import org.springframework.http.*;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.*;
+import java.util.*;
+@RestControllerAdvice
+public class ApiExceptionHandler {
+ @ExceptionHandler(RecursoNaoEncontradoException.class) ResponseEntity<?> naoEncontrado(RuntimeException e){return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("erro",e.getMessage()));}
+ @ExceptionHandler({IllegalArgumentException.class,IllegalStateException.class}) ResponseEntity<?> regra(RuntimeException e){return ResponseEntity.badRequest().body(Map.of("erro",e.getMessage()));}
+ @ExceptionHandler(MethodArgumentNotValidException.class) ResponseEntity<?> validacao(MethodArgumentNotValidException e){List<String> erros=e.getBindingResult().getFieldErrors().stream().map(x->x.getField()+": "+x.getDefaultMessage()).toList();return ResponseEntity.badRequest().body(Map.of("erro","Dados inválidos.","detalhes",erros));}
+ @ExceptionHandler(ConstraintViolationException.class) ResponseEntity<?> constraint(ConstraintViolationException e){return ResponseEntity.badRequest().body(Map.of("erro","Parâmetro inválido.","detalhes",e.getMessage()));}
+ @ExceptionHandler({DataIntegrityViolationException.class,OptimisticLockingFailureException.class}) ResponseEntity<?> integridade(){return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("erro","Não foi possível concluir a operação por conflito de dados."));}
+ @ExceptionHandler(Exception.class) ResponseEntity<?> geral(Exception e){return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of("erro","Ocorreu um erro interno. Tente novamente."));}
+}

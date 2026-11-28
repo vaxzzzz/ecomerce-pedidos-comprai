@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ItemPedido.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ecommerce-pedidos-comprai</a> &gt; <a href="index.source.html" class="el_package">com.ecommerce.pedidos.modelo</a> &gt; <span class="el_source">ItemPedido.java</span></div><h1>ItemPedido.java</h1><pre class="source lang-java linenums">package com.ecommerce.pedidos.modelo;
+
+import com.ecommerce.pedidos.util.Validador;
+
+public class ItemPedido {
+    private Produto produto;
+    private int quantidade;
+    private double precoPraticado;
+
+<span class="nc" id="L10">    public ItemPedido(Produto produto, int quantidade, double precoPraticado) {</span>
+<span class="nc" id="L11">        setProduto(produto);</span>
+<span class="nc" id="L12">        setQuantidade(quantidade);</span>
+<span class="nc" id="L13">        setPrecoPraticado(precoPraticado);</span>
+<span class="nc" id="L14">    }</span>
+
+<span class="nc" id="L16">    public Produto getProduto() { return produto; }</span>
+
+    public void setProduto(Produto produto) {
+<span class="nc" id="L19">        this.produto = Validador.naoNulo(produto, &quot;Produto&quot;);</span>
+<span class="nc" id="L20">    }</span>
+
+<span class="nc" id="L22">    public int getQuantidade() { return quantidade; }</span>
+
+    public void setQuantidade(int quantidade) {
+<span class="nc" id="L25">        this.quantidade = Validador.quantidadePositiva(quantidade, &quot;Quantidade&quot;);</span>
+<span class="nc" id="L26">    }</span>
+
+<span class="nc" id="L28">    public double getPrecoPraticado() { return precoPraticado; }</span>
+
+    public void setPrecoPraticado(double precoPraticado) {
+<span class="nc" id="L31">        this.precoPraticado =</span>
+<span class="nc" id="L32">                Validador.precoNaoNegativo(precoPraticado, &quot;Preço praticado&quot;);</span>
+<span class="nc" id="L33">    }</span>
+
+    public double calcularSubtotal() {
+<span class="nc" id="L36">        return precoPraticado * quantidade;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

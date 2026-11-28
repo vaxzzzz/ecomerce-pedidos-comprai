@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CatalogoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ecommerce-pedidos-comprai</a> &gt; <a href="index.source.html" class="el_package">com.ecommerce.pedidos.servico</a> &gt; <span class="el_source">CatalogoService.java</span></div><h1>CatalogoService.java</h1><pre class="source lang-java linenums">package com.ecommerce.pedidos.servico;
+
+import com.ecommerce.pedidos.dto.ProdutoRequest;
+import com.ecommerce.pedidos.dto.ProdutoResponse;
+import com.ecommerce.pedidos.persistencia.entidade.Produto;
+import com.ecommerce.pedidos.persistencia.repositorio.ProdutoRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.List;
+
+@Service
+public class CatalogoService {
+ private final ProdutoRepository produtos;
+<span class="nc" id="L14"> public CatalogoService(ProdutoRepository produtos){this.produtos=produtos;}</span>
+ @Transactional(readOnly=true) public List&lt;ProdutoResponse&gt; listar(String categoria,String busca){
+<span class="nc" id="L16">  List&lt;Produto&gt; lista=produtos.findByAtivoTrueOrderByIdAsc();</span>
+<span class="nc bnc" id="L17" title="All 6 branches missed.">  return lista.stream().filter(p-&gt;categoria==null||categoria.isBlank()||p.getCategoria().equalsIgnoreCase(categoria))</span>
+<span class="nc bnc" id="L18" title="All 6 branches missed.">   .filter(p-&gt;busca==null||busca.isBlank()||(p.getNome()+&quot; &quot;+p.getDescricao()+&quot; &quot;+p.getCategoria()).toLowerCase().contains(busca.toLowerCase()))</span>
+<span class="nc" id="L19">   .map(ProdutoResponse::de).toList();</span>
+ }
+<span class="nc" id="L21"> @Transactional(readOnly=true) public ProdutoResponse buscar(Long id){return ProdutoResponse.de(produtos.findById(id).orElseThrow(()-&gt;new RecursoNaoEncontradoException(&quot;Produto não encontrado.&quot;)));}</span>
+<span class="nc bnc" id="L22" title="All 2 branches missed."> @Transactional public ProdutoResponse criar(ProdutoRequest r){if(produtos.existsByCodigo(r.codigo()))throw new IllegalArgumentException(&quot;Já existe um produto com esse código.&quot;);return ProdutoResponse.de(produtos.save(new Produto(r.codigo(),r.nome(),r.descricao(),r.preco(),r.precoAnterior(),r.categoria(),r.imagemUrl(),r.estoque())));}</span>
+<span class="nc bnc" id="L23" title="All 2 branches missed."> @Transactional public ProdutoResponse atualizar(Long id,ProdutoRequest r){Produto p=produtos.findById(id).orElseThrow(()-&gt;new RecursoNaoEncontradoException(&quot;Produto não encontrado.&quot;));p.atualizar(r.nome(),r.descricao(),r.preco(),r.precoAnterior(),r.categoria(),r.imagemUrl(),r.estoque(),r.ativo()==null?p.getAtivo():r.ativo());return ProdutoResponse.de(p);}</span>
+<span class="nc" id="L24"> @Transactional public void excluir(Long id){Produto p=produtos.findById(id).orElseThrow(()-&gt;new RecursoNaoEncontradoException(&quot;Produto não encontrado.&quot;));p.atualizar(p.getNome(),p.getDescricao(),p.getPreco(),p.getPrecoAnterior(),p.getCategoria(),p.getImagemUrl(),p.getEstoque(),false);}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

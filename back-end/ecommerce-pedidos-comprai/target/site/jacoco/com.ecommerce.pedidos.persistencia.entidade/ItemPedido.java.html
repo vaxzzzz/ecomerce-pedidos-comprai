@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ItemPedido.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ecommerce-pedidos-comprai</a> &gt; <a href="index.source.html" class="el_package">com.ecommerce.pedidos.persistencia.entidade</a> &gt; <span class="el_source">ItemPedido.java</span></div><h1>ItemPedido.java</h1><pre class="source lang-java linenums">package com.ecommerce.pedidos.persistencia.entidade;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+
+@Entity
+@Table(name=&quot;itens_pedido&quot;)
+public class ItemPedido {
+    @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
+    @ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name=&quot;pedido_id&quot;,nullable=false,foreignKey=@ForeignKey(name=&quot;fk_item_pedido&quot;)) private Pedido pedido;
+    @ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name=&quot;produto_id&quot;,nullable=false,foreignKey=@ForeignKey(name=&quot;fk_item_produto&quot;)) private Produto produto;
+    @Column(nullable=false) private Integer quantidade;
+    @Column(name=&quot;preco_unitario&quot;,nullable=false,precision=10,scale=2) private BigDecimal precoUnitario;
+    @Column(nullable=false,precision=10,scale=2) private BigDecimal subtotal;
+<span class="nc" id="L15">    protected ItemPedido(){}</span>
+<span class="nc bnc" id="L16" title="All 2 branches missed.">    public ItemPedido(Produto produto,int quantidade){if(quantidade&lt;=0)throw new IllegalArgumentException(&quot;Quantidade inválida.&quot;);this.produto=produto;this.quantidade=quantidade;this.precoUnitario=produto.getPreco();this.subtotal=precoUnitario.multiply(BigDecimal.valueOf(quantidade));}</span>
+<span class="nc" id="L17">    void definirPedido(Pedido pedido){this.pedido=pedido;}</span>
+<span class="nc" id="L18">    public Long getId(){return id;} public Produto getProduto(){return produto;} public Integer getQuantidade(){return quantidade;} public BigDecimal getPrecoUnitario(){return precoUnitario;} public BigDecimal getSubtotal(){return subtotal;}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

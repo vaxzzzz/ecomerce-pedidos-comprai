@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Pedido.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ecommerce-pedidos-comprai</a> &gt; <a href="index.source.html" class="el_package">com.ecommerce.pedidos.modelo</a> &gt; <span class="el_source">Pedido.java</span></div><h1>Pedido.java</h1><pre class="source lang-java linenums">package com.ecommerce.pedidos.modelo;
+
+import com.ecommerce.pedidos.excecao.ECommerceException;
+import com.ecommerce.pedidos.excecao.EstoqueInsuficienteException;
+import com.ecommerce.pedidos.excecao.PagamentoRecusadoException;
+import com.ecommerce.pedidos.excecao.PedidoJaPagoException;
+import com.ecommerce.pedidos.modelo.pagamento.ProcessadorPagamento;
+import com.ecommerce.pedidos.util.Validador;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class Pedido {
+
+    private final String numero;
+    private final Cliente cliente;
+<span class="nc" id="L19">    private final List&lt;ItemPedido&gt; itens = new ArrayList&lt;&gt;();</span>
+    private ProcessadorPagamento formaPagamento;
+<span class="nc" id="L21">    private SituacaoDoPedido situacao = SituacaoDoPedido.ABERTO;</span>
+    private String comprovante;
+
+<span class="nc" id="L24">    public Pedido(String numero, Cliente cliente) {</span>
+<span class="nc" id="L25">        this.numero = Validador.textoObrigatorio(numero, &quot;Número do pedido&quot;);</span>
+<span class="nc" id="L26">        this.cliente = Validador.naoNulo(cliente, &quot;Cliente&quot;);</span>
+<span class="nc" id="L27">    }</span>
+
+    public void adicionarItem(Produto produto, int quantidade)
+            throws EstoqueInsuficienteException {
+
+<span class="nc" id="L32">        Validador.naoNulo(produto, &quot;Produto&quot;);</span>
+<span class="nc" id="L33">        Validador.quantidadePositiva(quantidade, &quot;Quantidade&quot;);</span>
+
+<span class="nc bnc" id="L35" title="All 2 branches missed.">        if (!produto.isAtivo()) {</span>
+<span class="nc" id="L36">            throw new IllegalStateException(</span>
+<span class="nc" id="L37">                    &quot;O produto &quot; + produto.getNome()</span>
+                            + &quot; está inativo e não pode ser adicionado ao pedido.&quot;);
+        }
+
+<span class="nc bnc" id="L41" title="All 2 branches missed.">        if (quantidade &gt; produto.getQuantidadeEmEstoque()) {</span>
+<span class="nc" id="L42">            throw new EstoqueInsuficienteException(</span>
+<span class="nc" id="L43">                    produto.getCodigo(),</span>
+                    quantidade,
+<span class="nc" id="L45">                    produto.getQuantidadeEmEstoque());</span>
+        }
+
+<span class="nc" id="L48">        itens.add(new ItemPedido(produto, quantidade, produto.getPreco()));</span>
+<span class="nc" id="L49">    }</span>
+
+    public boolean pagar(ProcessadorPagamento processador)
+            throws PagamentoRecusadoException {
+
+<span class="nc" id="L54">        Validador.naoNulo(processador, &quot;Forma de pagamento&quot;);</span>
+
+<span class="nc bnc" id="L56" title="All 2 branches missed.">        if (situacao == SituacaoDoPedido.PAGO) {</span>
+<span class="nc" id="L57">            throw new PedidoJaPagoException(numero);</span>
+        }
+
+<span class="nc bnc" id="L60" title="All 2 branches missed.">        if (itens.isEmpty()) {</span>
+<span class="nc" id="L61">            throw new IllegalStateException(</span>
+                    &quot;O pedido está vazio e não pode ser pago. Adicione pelo menos um item.&quot;);
+        }
+
+<span class="nc" id="L65">        BigDecimal total = calcularValorTotal();</span>
+
+        try {
+<span class="nc" id="L68">            boolean aprovado = processador.processar(total);</span>
+
+<span class="nc bnc" id="L70" title="All 2 branches missed.">            if (!aprovado) {</span>
+<span class="nc" id="L71">                throw new PagamentoRecusadoException(</span>
+<span class="nc" id="L72">                        processador.getDescricao(), total);</span>
+            }
+
+<span class="nc" id="L75">            this.formaPagamento = processador;</span>
+<span class="nc" id="L76">            this.situacao = SituacaoDoPedido.PAGO;</span>
+<span class="nc" id="L77">            this.comprovante = processador.getComprovante();</span>
+<span class="nc" id="L78">            return true;</span>
+
+<span class="nc" id="L80">        } catch (PagamentoRecusadoException e) {</span>
+<span class="nc" id="L81">            throw e;</span>
+<span class="nc" id="L82">        } catch (RuntimeException e) {</span>
+            // Tradução da falha técnica do processador para uma exceção de negócio,
+            // preservando a causa original para diagnóstico.
+<span class="nc" id="L85">            throw new PagamentoRecusadoException(</span>
+<span class="nc" id="L86">                    processador.getDescricao(), total, e);</span>
+        }
+    }
+
+    public BigDecimal calcularValorTotal() {
+<span class="nc" id="L91">        BigDecimal total = BigDecimal.ZERO;</span>
+<span class="nc bnc" id="L92" title="All 2 branches missed.">        for (ItemPedido item : itens) {</span>
+<span class="nc" id="L93">            total = total.add(BigDecimal.valueOf(item.calcularSubtotal()));</span>
+<span class="nc" id="L94">        }</span>
+<span class="nc" id="L95">        return total;</span>
+    }
+
+<span class="nc" id="L98">    public String getNumero() { return numero; }</span>
+<span class="nc" id="L99">    public Cliente getCliente() { return cliente; }</span>
+    public List&lt;ItemPedido&gt; getItens() {
+<span class="nc" id="L101">        return Collections.unmodifiableList(itens);</span>
+    }
+<span class="nc" id="L103">    public ProcessadorPagamento getFormaPagamento() { return formaPagamento; }</span>
+<span class="nc" id="L104">    public SituacaoDoPedido getSituacao() { return situacao; }</span>
+<span class="nc" id="L105">    public String getComprovante() { return comprovante; }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

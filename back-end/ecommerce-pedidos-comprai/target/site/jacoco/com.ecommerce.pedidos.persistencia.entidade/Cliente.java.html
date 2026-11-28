@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Cliente.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ecommerce-pedidos-comprai</a> &gt; <a href="index.source.html" class="el_package">com.ecommerce.pedidos.persistencia.entidade</a> &gt; <span class="el_source">Cliente.java</span></div><h1>Cliente.java</h1><pre class="source lang-java linenums">package com.ecommerce.pedidos.persistencia.entidade;
+
+import jakarta.persistence.*;
+import java.time.Instant;
+
+@Entity
+@Table(name=&quot;clientes&quot;, uniqueConstraints={@UniqueConstraint(name=&quot;uk_cliente_email&quot;, columnNames=&quot;email&quot;), @UniqueConstraint(name=&quot;uk_cliente_documento&quot;, columnNames=&quot;documento&quot;)})
+public class Cliente {
+    @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
+    @Column(nullable=false,length=140) private String nome;
+    @Column(nullable=false,length=160,unique=true) private String email;
+    @Column(nullable=false,length=20) private String telefone;
+    @Column(nullable=false,length=14,unique=true) private String documento;
+    @Column(nullable=false,length=9) private String cep;
+    @Column(nullable=false,length=160) private String rua;
+    @Column(nullable=false,length=20) private String numero;
+    @Column(nullable=false,length=100) private String bairro;
+    @Column(nullable=false,length=100) private String cidade;
+    @Column(nullable=false,length=2) private String estado;
+    @Column(nullable=false,updatable=false) private Instant criadoEm;
+<span class="nc" id="L21">    protected Cliente(){}</span>
+<span class="nc" id="L22">    public Cliente(String nome,String email,String telefone,String documento,String cep,String rua,String numero,String bairro,String cidade,String estado){this.nome=nome;this.email=email;this.telefone=telefone;this.documento=documento;this.cep=cep;this.rua=rua;this.numero=numero;this.bairro=bairro;this.cidade=cidade;this.estado=estado;}</span>
+<span class="nc bnc" id="L23" title="All 2 branches missed.">    @PrePersist void aoCriar(){if(criadoEm==null)criadoEm=Instant.now();}</span>
+<span class="nc" id="L24">    public Long getId(){return id;} public String getNome(){return nome;} public String getEmail(){return email;} public String getTelefone(){return telefone;} public String getDocumento(){return documento;} public String getCep(){return cep;} public String getRua(){return rua;} public String getNumero(){return numero;} public String getBairro(){return bairro;} public String getCidade(){return cidade;} public String getEstado(){return estado;} public Instant getCriadoEm(){return criadoEm;}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

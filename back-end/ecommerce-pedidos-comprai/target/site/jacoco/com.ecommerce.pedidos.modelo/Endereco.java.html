@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Endereco.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ecommerce-pedidos-comprai</a> &gt; <a href="index.source.html" class="el_package">com.ecommerce.pedidos.modelo</a> &gt; <span class="el_source">Endereco.java</span></div><h1>Endereco.java</h1><pre class="source lang-java linenums">package com.ecommerce.pedidos.modelo;
+
+import com.ecommerce.pedidos.util.Validador;
+
+public class Endereco {
+    private String cep;
+    private String rua;
+    private String numero;
+    private String bairro;
+    private String cidade;
+    private String estado;
+
+<span class="nc" id="L13">    public Endereco(String cep, String rua, String numero, String bairro, String cidade, String estado) {</span>
+<span class="nc" id="L14">        setCep(cep);</span>
+<span class="nc" id="L15">        setRua(rua);</span>
+<span class="nc" id="L16">        setNumero(numero);</span>
+<span class="nc" id="L17">        setBairro(bairro);</span>
+<span class="nc" id="L18">        setCidade(cidade);</span>
+<span class="nc" id="L19">        setEstado(estado);</span>
+<span class="nc" id="L20">    }</span>
+
+<span class="nc" id="L22">    public String getCep() { return cep; }</span>
+<span class="nc" id="L23">    public void setCep(String cep) { this.cep = Validador.textoObrigatorio(cep, &quot;CEP&quot;); }</span>
+
+<span class="nc" id="L25">    public String getRua() { return rua; }</span>
+<span class="nc" id="L26">    public void setRua(String rua) { this.rua = Validador.textoObrigatorio(rua, &quot;Rua&quot;); }</span>
+
+<span class="nc" id="L28">    public String getNumero() { return numero; }</span>
+<span class="nc" id="L29">    public void setNumero(String numero) { this.numero = Validador.textoObrigatorio(numero, &quot;Número&quot;); }</span>
+
+<span class="nc" id="L31">    public String getBairro() { return bairro; }</span>
+<span class="nc" id="L32">    public void setBairro(String bairro) { this.bairro = Validador.textoObrigatorio(bairro, &quot;Bairro&quot;); }</span>
+
+<span class="nc" id="L34">    public String getCidade() { return cidade; }</span>
+<span class="nc" id="L35">    public void setCidade(String cidade) { this.cidade = Validador.textoObrigatorio(cidade, &quot;Cidade&quot;); }</span>
+
+<span class="nc" id="L37">    public String getEstado() { return estado; }</span>
+<span class="nc" id="L38">    public void setEstado(String estado) { this.estado = Validador.textoObrigatorio(estado, &quot;Estado&quot;); }</span>
+
+    @Override
+    public String toString() {
+<span class="nc" id="L42">        return &quot;Endereco [cep=&quot; + cep + &quot;, rua=&quot; + rua + &quot;, numero=&quot; + numero</span>
+                + &quot;, bairro=&quot; + bairro + &quot;, cidade=&quot; + cidade + &quot;, estado=&quot; + estado + &quot;]&quot;;
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

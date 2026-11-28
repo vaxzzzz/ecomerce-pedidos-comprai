@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CartaoCredito.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ecommerce-pedidos-comprai</a> &gt; <a href="index.source.html" class="el_package">com.ecommerce.pedidos.modelo</a> &gt; <span class="el_source">CartaoCredito.java</span></div><h1>CartaoCredito.java</h1><pre class="source lang-java linenums">package com.ecommerce.pedidos.modelo;
+
+import com.ecommerce.pedidos.util.Validador;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Date;
+
+public class CartaoCredito extends FormaPagamento {
+    private String numeroDoCartao;
+
+    public CartaoCredito(BigDecimal valor, Date dataDeVencimento, String numeroDoCartao) {
+<span class="nc" id="L12">        super(valor, dataDeVencimento);</span>
+<span class="nc" id="L13">        setNumeroDoCartao(numeroDoCartao);</span>
+<span class="nc" id="L14">    }</span>
+
+<span class="nc" id="L16">    public String getNumeroDoCartao() { return numeroDoCartao; }</span>
+
+    public void setNumeroDoCartao(String numeroDoCartao) {
+<span class="nc" id="L19">        String numero = Validador.somenteNumeros(numeroDoCartao, &quot;Número do cartão&quot;);</span>
+<span class="nc bnc" id="L20" title="All 4 branches missed.">        if (numero.length() &lt; 13 || numero.length() &gt; 19) {</span>
+<span class="nc" id="L21">            throw new IllegalArgumentException(</span>
+                    &quot;Número do cartão deve conter entre 13 e 19 dígitos.&quot;);
+        }
+<span class="nc" id="L24">        this.numeroDoCartao = numero;</span>
+<span class="nc" id="L25">    }</span>
+
+    @Override
+    public boolean processar(BigDecimal valor) {
+<span class="nc" id="L29">        System.out.println(&quot;Processando &quot; + valor + &quot; no cartão: &quot; + numeroDoCartao);</span>
+<span class="nc" id="L30">        return true;</span>
+    }
+
+    @Override
+    public String getComprovante() {
+<span class="nc" id="L35">        String ultimosDigitos = numeroDoCartao.substring(numeroDoCartao.length() - 4);</span>
+<span class="nc" id="L36">        return &quot;Comprovante gerado com sucesso. Cartão final: &quot; + ultimosDigitos;</span>
+    }
+
+    @Override
+    public String getDescricao() {
+<span class="nc" id="L41">        return &quot;Pagamento efetuado via Cartão de Crédito&quot;;</span>
+    }
+
+    public BigDecimal calcularValorParcela(int quantidadeParcelas) {
+<span class="nc" id="L45">        Validador.quantidadePositiva(quantidadeParcelas, &quot;Quantidade de parcelas&quot;);</span>
+<span class="nc" id="L46">        return getValor().divide(</span>
+                new BigDecimal(quantidadeParcelas), 2, RoundingMode.HALF_UP);
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ApiExceptionHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ecommerce-pedidos-comprai</a> &gt; <a href="index.source.html" class="el_package">com.ecommerce.pedidos.controle</a> &gt; <span class="el_source">ApiExceptionHandler.java</span></div><h1>ApiExceptionHandler.java</h1><pre class="source lang-java linenums">package com.ecommerce.pedidos.controle;
+import com.ecommerce.pedidos.servico.RecursoNaoEncontradoException;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
+import jakarta.validation.ConstraintViolationException;
+import org.springframework.http.*;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.*;
+import java.util.*;
+@RestControllerAdvice
+<span class="nc" id="L11">public class ApiExceptionHandler {</span>
+<span class="nc" id="L12"> @ExceptionHandler(RecursoNaoEncontradoException.class) ResponseEntity&lt;?&gt; naoEncontrado(RuntimeException e){return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of(&quot;erro&quot;,e.getMessage()));}</span>
+<span class="nc" id="L13"> @ExceptionHandler({IllegalArgumentException.class,IllegalStateException.class}) ResponseEntity&lt;?&gt; regra(RuntimeException e){return ResponseEntity.badRequest().body(Map.of(&quot;erro&quot;,e.getMessage()));}</span>
+<span class="nc" id="L14"> @ExceptionHandler(MethodArgumentNotValidException.class) ResponseEntity&lt;?&gt; validacao(MethodArgumentNotValidException e){List&lt;String&gt; erros=e.getBindingResult().getFieldErrors().stream().map(x-&gt;x.getField()+&quot;: &quot;+x.getDefaultMessage()).toList();return ResponseEntity.badRequest().body(Map.of(&quot;erro&quot;,&quot;Dados inválidos.&quot;,&quot;detalhes&quot;,erros));}</span>
+<span class="nc" id="L15"> @ExceptionHandler(ConstraintViolationException.class) ResponseEntity&lt;?&gt; constraint(ConstraintViolationException e){return ResponseEntity.badRequest().body(Map.of(&quot;erro&quot;,&quot;Parâmetro inválido.&quot;,&quot;detalhes&quot;,e.getMessage()));}</span>
+<span class="nc" id="L16"> @ExceptionHandler({DataIntegrityViolationException.class,OptimisticLockingFailureException.class}) ResponseEntity&lt;?&gt; integridade(){return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of(&quot;erro&quot;,&quot;Não foi possível concluir a operação por conflito de dados.&quot;));}</span>
+<span class="nc" id="L17"> @ExceptionHandler(Exception.class) ResponseEntity&lt;?&gt; geral(Exception e){return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(&quot;erro&quot;,&quot;Ocorreu um erro interno. Tente novamente.&quot;));}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

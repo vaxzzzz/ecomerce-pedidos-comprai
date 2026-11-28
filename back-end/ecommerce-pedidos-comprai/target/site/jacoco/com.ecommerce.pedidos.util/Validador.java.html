@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Validador.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ecommerce-pedidos-comprai</a> &gt; <a href="index.source.html" class="el_package">com.ecommerce.pedidos.util</a> &gt; <span class="el_source">Validador.java</span></div><h1>Validador.java</h1><pre class="source lang-java linenums">package com.ecommerce.pedidos.util;
+
+import java.math.BigDecimal;
+import java.util.Date;
+import java.util.regex.Pattern;
+
+public final class Validador {
+
+<span class="nc" id="L9">    private static final Pattern EMAIL =</span>
+<span class="nc" id="L10">            Pattern.compile(&quot;^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$&quot;);</span>
+
+    private Validador() {
+    }
+
+    public static String textoObrigatorio(String valor, String campo) {
+<span class="nc bnc" id="L16" title="All 4 branches missed.">        if (valor == null || valor.isBlank()) {</span>
+<span class="nc" id="L17">            throw new IllegalArgumentException(campo + &quot; é obrigatório.&quot;);</span>
+        }
+<span class="nc" id="L19">        return valor.trim();</span>
+    }
+
+    public static String somenteNumeros(String valor, String campo) {
+<span class="nc" id="L23">        textoObrigatorio(valor, campo);</span>
+<span class="nc bnc" id="L24" title="All 2 branches missed.">        if (!valor.matches(&quot;\\d+&quot;)) {</span>
+<span class="nc" id="L25">            throw new IllegalArgumentException(</span>
+                    campo + &quot; deve conter apenas números.&quot;);
+        }
+<span class="nc" id="L28">        return valor;</span>
+    }
+
+    public static String email(String email) {
+<span class="nc" id="L32">        textoObrigatorio(email, &quot;E-mail&quot;);</span>
+<span class="nc bnc" id="L33" title="All 2 branches missed.">        if (!EMAIL.matcher(email.trim()).matches()) {</span>
+<span class="nc" id="L34">            throw new IllegalArgumentException(</span>
+                    &quot;E-mail inválido. Informe um endereço no formato exemplo@email.com.&quot;);
+        }
+<span class="nc" id="L37">        return email.trim();</span>
+    }
+
+    public static &lt;T&gt; T naoNulo(T valor, String campo) {
+<span class="nc bnc" id="L41" title="All 2 branches missed.">        if (valor == null) {</span>
+<span class="nc" id="L42">            throw new IllegalArgumentException(campo + &quot; é obrigatório.&quot;);</span>
+        }
+<span class="nc" id="L44">        return valor;</span>
+    }
+
+    public static int quantidadePositiva(int quantidade, String campo) {
+<span class="nc bnc" id="L48" title="All 2 branches missed.">        if (quantidade &lt;= 0) {</span>
+<span class="nc" id="L49">            throw new IllegalArgumentException(</span>
+                    campo + &quot; deve ser maior que zero.&quot;);
+        }
+<span class="nc" id="L52">        return quantidade;</span>
+    }
+
+    public static int quantidadeNaoNegativa(int quantidade, String campo) {
+<span class="nc bnc" id="L56" title="All 2 branches missed.">        if (quantidade &lt; 0) {</span>
+<span class="nc" id="L57">            throw new IllegalArgumentException(</span>
+                    campo + &quot; não pode ser negativo.&quot;);
+        }
+<span class="nc" id="L60">        return quantidade;</span>
+    }
+
+    public static double precoNaoNegativo(double preco, String campo) {
+<span class="nc bnc" id="L64" title="All 6 branches missed.">        if (Double.isNaN(preco) || Double.isInfinite(preco) || preco &lt; 0) {</span>
+<span class="nc" id="L65">            throw new IllegalArgumentException(</span>
+                    campo + &quot; deve ser um valor válido e não negativo.&quot;);
+        }
+<span class="nc" id="L68">        return preco;</span>
+    }
+
+    public static BigDecimal valorPositivo(BigDecimal valor, String campo) {
+<span class="nc" id="L72">        naoNulo(valor, campo);</span>
+<span class="nc bnc" id="L73" title="All 2 branches missed.">        if (valor.compareTo(BigDecimal.ZERO) &lt;= 0) {</span>
+<span class="nc" id="L74">            throw new IllegalArgumentException(</span>
+                    campo + &quot; deve ser maior que zero.&quot;);
+        }
+<span class="nc" id="L77">        return valor;</span>
+    }
+
+    public static Date dataObrigatoria(Date data, String campo) {
+<span class="nc" id="L81">        return naoNulo(data, campo);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

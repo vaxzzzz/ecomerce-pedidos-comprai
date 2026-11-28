@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PedidoController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ecommerce-pedidos-comprai</a> &gt; <a href="index.source.html" class="el_package">com.ecommerce.pedidos.controle</a> &gt; <span class="el_source">PedidoController.java</span></div><h1>PedidoController.java</h1><pre class="source lang-java linenums">package com.ecommerce.pedidos.controle;
+import com.ecommerce.pedidos.dto.*;
+import com.ecommerce.pedidos.servico.PedidoService;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import org.springframework.http.HttpStatus;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+@RestController @Validated @RequestMapping(&quot;/api/pedidos&quot;)
+public class PedidoController {
+ private final PedidoService service;
+<span class="nc" id="L14"> public PedidoController(PedidoService service){this.service=service;}</span>
+<span class="nc" id="L15"> @PostMapping @ResponseStatus(HttpStatus.CREATED) public PedidoResponse criar(@Valid @RequestBody PedidoRequest r){return service.criar(r);}</span>
+<span class="nc" id="L16"> @GetMapping public List&lt;PedidoResponse&gt; listar(@RequestParam(&quot;email&quot;) @NotBlank @Email String email){return service.listar(email);}</span>
+<span class="nc" id="L17"> @GetMapping(&quot;/{codigo}&quot;) public PedidoResponse buscar(@PathVariable String codigo,@RequestParam(&quot;email&quot;) @NotBlank @Email String email){return service.buscar(codigo,email);}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

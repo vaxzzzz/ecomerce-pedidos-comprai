@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PedidoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ecommerce-pedidos-comprai</a> &gt; <a href="index.source.html" class="el_package">com.ecommerce.pedidos.servico</a> &gt; <span class="el_source">PedidoService.java</span></div><h1>PedidoService.java</h1><pre class="source lang-java linenums">package com.ecommerce.pedidos.servico;
+
+import com.ecommerce.pedidos.dto.PedidoRequest;
+import com.ecommerce.pedidos.dto.PedidoResponse;
+import com.ecommerce.pedidos.persistencia.entidade.*;
+import com.ecommerce.pedidos.persistencia.repositorio.*;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.UUID;
+
+@Service
+public class PedidoService {
+ private final PedidoRepository pedidos; private final ProdutoRepository produtos; private final ClienteRepository clientes;
+<span class="nc" id="L16"> public PedidoService(PedidoRepository pedidos,ProdutoRepository produtos,ClienteRepository clientes){this.pedidos=pedidos;this.produtos=produtos;this.clientes=clientes;}</span>
+ @Transactional public PedidoResponse criar(PedidoRequest r){
+<span class="nc" id="L18">  var c=r.cliente();</span>
+<span class="nc" id="L19">  Cliente cliente=clientes.findByEmailIgnoreCase(c.email()).orElseGet(()-&gt;clientes.save(new Cliente(c.nome().trim(),c.email().trim().toLowerCase(),c.telefone(),c.documento(),c.cep(),c.rua(),c.numero(),c.bairro(),c.cidade(),c.estado().toUpperCase())));</span>
+<span class="nc" id="L20">  Pedido.Pagamento pagamento=Pedido.Pagamento.valueOf(r.formaPagamento().name());</span>
+<span class="nc" id="L21">  BigDecimal subtotalPrevisto=BigDecimal.ZERO;</span>
+<span class="nc bnc" id="L22" title="All 2 branches missed.">  for(PedidoRequest.ItemRequest item:r.itens()){</span>
+<span class="nc" id="L23">   Produto produto=produtos.findById(item.produtoId()).orElseThrow(()-&gt;new RecursoNaoEncontradoException(&quot;Um dos produtos não foi encontrado.&quot;));</span>
+<span class="nc bnc" id="L24" title="All 4 branches missed.">   if(!produto.getAtivo() || produto.getEstoque()&lt;item.quantidade()) throw new IllegalStateException(&quot;Estoque insuficiente para &quot;+produto.getNome()+&quot;. Disponível: &quot;+produto.getEstoque()+&quot;.&quot;);</span>
+<span class="nc" id="L25">   subtotalPrevisto=subtotalPrevisto.add(produto.getPreco().multiply(BigDecimal.valueOf(item.quantidade())));</span>
+<span class="nc" id="L26">  }</span>
+<span class="nc bnc" id="L27" title="All 2 branches missed.">  BigDecimal frete=subtotalPrevisto.compareTo(new BigDecimal(&quot;299.00&quot;))&gt;=0?BigDecimal.ZERO:new BigDecimal(&quot;14.90&quot;);</span>
+<span class="nc" id="L28">  Pedido pedido=new Pedido(&quot;CP-&quot;+UUID.randomUUID().toString().substring(0,8).toUpperCase(),cliente,pagamento,frete);</span>
+<span class="nc bnc" id="L29" title="All 2 branches missed.">  for(PedidoRequest.ItemRequest item:r.itens()){</span>
+<span class="nc" id="L30">   Produto produto=produtos.findById(item.produtoId()).orElseThrow(()-&gt;new RecursoNaoEncontradoException(&quot;Um dos produtos não foi encontrado.&quot;));</span>
+<span class="nc" id="L31">   produto.baixarEstoque(item.quantidade());</span>
+<span class="nc" id="L32">   pedido.adicionarItem(new ItemPedido(produto,item.quantidade()));</span>
+<span class="nc" id="L33">  }</span>
+<span class="nc" id="L34">  pedido.fecharValores();</span>
+<span class="nc" id="L35">  return PedidoResponse.de(pedidos.save(pedido));</span>
+ }
+<span class="nc" id="L37"> @Transactional(readOnly=true) public List&lt;PedidoResponse&gt; listar(String email){return pedidos.findAllByCliente_EmailIgnoreCaseOrderByCriadoEmDesc(email).stream().map(PedidoResponse::de).toList();}</span>
+<span class="nc" id="L38"> @Transactional(readOnly=true) public PedidoResponse buscar(String codigo,String email){return PedidoResponse.de(pedidos.findByCodigoAndCliente_EmailIgnoreCase(codigo,email).orElseThrow(()-&gt;new RecursoNaoEncontradoException(&quot;Pedido não encontrado.&quot;)));}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

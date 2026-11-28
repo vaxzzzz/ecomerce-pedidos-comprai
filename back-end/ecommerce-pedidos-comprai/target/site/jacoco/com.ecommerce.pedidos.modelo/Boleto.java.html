@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Boleto.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ecommerce-pedidos-comprai</a> &gt; <a href="index.source.html" class="el_package">com.ecommerce.pedidos.modelo</a> &gt; <span class="el_source">Boleto.java</span></div><h1>Boleto.java</h1><pre class="source lang-java linenums">package com.ecommerce.pedidos.modelo;
+
+import com.ecommerce.pedidos.util.Validador;
+import java.math.BigDecimal;
+import java.util.Date;
+
+public class Boleto extends FormaPagamento {
+    private String codigoDeBarras;
+
+    public Boleto(BigDecimal valor, Date dataDeVencimento, String codigoDeBarras) {
+<span class="nc" id="L11">        super(valor, dataDeVencimento);</span>
+<span class="nc" id="L12">        setCodigoDeBarras(codigoDeBarras);</span>
+<span class="nc" id="L13">    }</span>
+
+<span class="nc" id="L15">    public String getCodigoDeBarras() { return codigoDeBarras; }</span>
+
+    public void setCodigoDeBarras(String codigoDeBarras) {
+<span class="nc" id="L18">        this.codigoDeBarras =</span>
+<span class="nc" id="L19">                Validador.somenteNumeros(codigoDeBarras, &quot;Código de barras&quot;);</span>
+<span class="nc" id="L20">    }</span>
+
+    public boolean isVencido() {
+<span class="nc" id="L23">        return new Date().after(getDataDeVencimento());</span>
+    }
+
+    @Override
+    public boolean processar(BigDecimal valor) {
+<span class="nc bnc" id="L28" title="All 2 branches missed.">        if (isVencido()) {</span>
+<span class="nc" id="L29">            System.out.println(&quot;Pagamento recusado: o boleto está vencido.&quot;);</span>
+<span class="nc" id="L30">            return false;</span>
+        }
+<span class="nc" id="L32">        System.out.println(</span>
+                &quot;Processando pagamento via boleto. Código de barras: &quot;
+                        + codigoDeBarras);
+<span class="nc" id="L35">        return true;</span>
+    }
+
+    @Override
+    public String getComprovante() {
+<span class="nc" id="L40">        return &quot;COMPROVANTE-BOLETO-&quot; + System.currentTimeMillis();</span>
+    }
+
+    @Override
+    public String getDescricao() {
+<span class="nc" id="L45">        return &quot;Pagamento efetuado via Boleto Bancário&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
