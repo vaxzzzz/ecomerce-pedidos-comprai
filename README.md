@@ -1,134 +1,144 @@
-Sistema de Gestão de Pedidos — E-commerce
-Projeto integrador da Unidade Curricular Desenvolvimento Back-end Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas — Turma CSTADS601
+# Comprai — E-commerce integrado
 
-Equipe / Squad
-| Nome | Papel na Aula 01 | | (Rhuan) | | (Victor Vaz) | Responsável do dia | | (Kauã Henrique Frenedozo) | |
+Projeto acadêmico de e-commerce com frontend React e backend Java 17 / Spring Boot 3.5.16 / MySQL.
 
-DIA 01 — 07/08/26 Introdução ao GitHub e organização inicial do projeto. Criação do repositório e configuração da branch main. Configuração de regras de proteção da branch main. Estruturação inicial do projeto e realização do primeiro commit.
+## Estrutura
 
----------------------------------//---------------------------------- 
-
-
-
-DIA 02 — 14/08/26 | Nome | Papel na Aula 02 | | (Rhuan) | Responsável do dia | | (Victor Vaz) | | | (Kauã Henrique Frenedozo) | |
-
-DIA 02 — 14/08/26 Introdução ao fluxo de trabalho com branches no Git. Criação e gerenciamento de branches para desenvolvimento. Aprendizado e aplicação do fluxo de Pull Requests. Criação do primeiro Pull Request e revisão das alterações junto ao professor.
-
-
-
-
-
----------------------------------//----------------------------------
-
-
-
-
-
-DIA 03 - 21/08/26 | Nome | Papel na Aula 03 | | (Rhuan) | | (Victor Vaz) | | | (Kauã Henrique Frenedozo) | Responsável do dia |
-
-DIA 03 — 21/08/26 Revisão de conceitos básicos da linguagem Java, incluindo bibliotecas, métodos e o uso de .equals(). Introdução à criação e organização de classes no projeto. Desenvolvimento da classe Pedido em Java. Implementação dos métodos relacionados à classe Pedido. 
-
-
-
----------------------------------//---------------------------------- 
-
-
-
-DIA 04 - /08/26 | Nome | Papel na Aula 03 | | (Rhuan) | | (Victor Vaz) | Responsável do dia | | (Kauã Henrique Frenedozo) | |
-
-NADA FOI INFORMADO
-
----------------------------------//---------------------------------- 
-
-
-
-DIA 05 - 04/09/26 | Nome | Papel na Aula 03 | | (Rhuan) | | (Victor Vaz) | | | (Kauã Henrique Frenedozo) | Responsável do dia |
-
-Criação da classe Cliente Criação da classe Pessoa Encapsulamento e Herança foram ensinadas pelo professor
-
-
----------------------------------//---------------------------------- 
-
-
-DIA 07 - 25/09/26 | Nome | Papel na Aula 07 | | (Rhuan) | | (Victor Vaz) | | Responsável do dia | | (Kauã Henrique Frenedozo) 
-Criação e estrutura de polimorfismo
-
-
----------------------------------//---------------------------------- 
-
-DIA 08 - 02/10/26 | Nome | Papel na Aula 08 | | (Rhuan -  Responsável do dia ) | | (Victor Vaz) | | (Kauã Henrique Frenedozo) 
-aplicando Throw exception no código para verificar erros 
-
-Descrição do desafio
-O desafio consiste no desenvolvimento de um sistema de gestão de pedidos para um e-commerce, permitindo o cadastro e gerenciamento de produtos e clientes, criação e acompanhamento de pedidos e processamento de diferentes formas de pagamento (ficticias), como cartão, boleto e Pix. O projeto também deverá contemplar testes automatizados, API REST e integração contínua durante sua evolução.
-
-Funcionalidades previstas
- Cadastro e gerenciamento de produtos
- Cadastro e gerenciamento de clientes
- Criação e gerenciamento de pedidos
- Processamento de pagamentos (cartão, boleto, Pix)
- Testes automatizados (unitários e de integração)
- Pipeline de CI/CD
- API REST para consumo por um front-end
-Tecnologias
-Java
-Maven
-Git / GitHub
-(demais tecnologias serão adicionadas ao longo do semestre: JUnit, Spring Boot, banco de dados, GitHub Actions...)
-Estrutura de pastas:
-
-```pastas
-ecommerce-pedidos-NOMEDASQUAD/
-├── src/
-│   ├── main/
-│   │   └── java/
-│   │       └── com/senai/ecommerce/
-│   │           ├── modelo/
-│   │           ├── servico/
-│   │           ├── repositorio/
-│   │           └── util/
-│   └── test/
-│       └── java/
-│           └── com/senai/ecommerce/
-├── pom.xml
-├── README.md
-└── .gitignore
+```text
+comprai/
+├── back-end/ecommerce-pedidos-comprai/
+│   ├── src/main/java/com/ecommerce/pedidos/
+│   │   ├── controle/                 # Controladores REST e tratamento HTTP
+│   │   ├── dto/                      # Contratos de entrada e saída da API
+│   │   ├── persistencia/entidade/    # Entidades JPA
+│   │   ├── persistencia/repositorio/ # Spring Data JpaRepository
+│   │   └── servico/                  # Regras de negócio e transações
+│   └── src/main/resources/
+│       ├── application.properties
+│       ├── schema.sql
+│       └── data.sql
+└── front-end/ecommerce-comprai/
+    └── src/                          # Aplicação React responsiva
 ```
 
-Diagrama do modelo de dominio:
+## Requisitos
 
-![Diagrama do projeto](img/Modelo_de_dominio.png)
+- JDK 17 ou superior
+- Maven 3.8+
+- MySQL 8+
+- Node.js 18+ e npm
 
-Alterações futuras no diagrama:
- -identificar relações
- -adicionar relação funiconarios
- -separar metodos de pagamento em diferentes classes
- 
+## 1. Preparar o MySQL
 
-Como rodar o projeto
-(Preencher a partir das próximas aulas, conforme o projeto evoluir.)
+Crie o banco (o usuário configurado precisa ter permissão para criar tabelas):
 
-Roadmap do projeto (por aula)
-Aula	Entrega
-01	Repositório criado, estruturado, com README e commit inicial
-02	Fluxo de branches e primeiro Pull Request revisado
-03	Classe utilitária (Utils) do domínio
-04	Classes de domínio inicial (Produto, Cliente, Pedido, ItemPedido)
-05	Encapsulamento e abstração aplicados
-06	Hierarquia de formas de pagamento (herança)
-07	Relacionamentos entre classes do domínio
-08	Módulo de pagamento polimórfico
-09	Tratamento de exceções
-10	Suíte de testes unitários
-11	Suíte de testes de integração + relatório de cobertura
-12	Persistência: conexão, Create e Read
-13	Persistência: Update, Delete e padrão DAO/Repository
-14	Migração para Spring Boot
-15	API REST + pipeline CI/CD
-16	Entrega final, documentação e apresentação
-Combinado da equipe (ética e convivência)
-Manter uma comunicação clara e respeitosa entre os integrantes da equipe.
-Criar branches e Pull Requests para organizar e revisar as alterações antes de integrá-las à main.
-Cumprir as tarefas definidas para cada aula e comunicar a equipe sobre eventuais dificuldades ou atrasos.
-Licença
-Projeto acadêmico — Faculdade de Tecnologia SENAI "Antonio Adolpho Lobbe".
+```sql
+CREATE DATABASE comprai CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+A aplicação executa `schema.sql` para criar as tabelas e `data.sql` para inserir um catálogo inicial sem duplicar os códigos já existentes. O Hibernate está em `ddl-auto=validate`: ele valida o mapeamento e não altera o schema.
+
+## 2. Executar o backend
+
+No terminal, entre em `back-end/ecommerce-pedidos-comprai`.
+
+PowerShell:
+
+```powershell
+$env:DB_URL = "jdbc:mysql://localhost:3306/comprai?serverTimezone=UTC"
+$env:DB_USERNAME = "root"
+$env:DB_PASSWORD = "SUA_SENHA"
+mvn spring-boot:run
+```
+
+Linux / macOS:
+
+```bash
+export DB_URL="jdbc:mysql://localhost:3306/comprai?serverTimezone=UTC"
+export DB_USERNAME="root"
+export DB_PASSWORD="SUA_SENHA"
+mvn spring-boot:run
+```
+
+A API fica em `http://localhost:8080`. Verifique `GET http://localhost:8080/api/health`.
+
+> Para facilitar o primeiro uso local, `application.properties` possui defaults para banco `comprai`, usuário `root` e senha vazia. Sobrescreva-os com variáveis de ambiente. Nunca versione senhas reais.
+
+## 3. Executar o frontend
+
+Em outro terminal:
+
+```bash
+cd front-end/ecommerce-comprai
+npm install
+```
+
+Copie `.env.example` para `.env` se a API não estiver em `http://localhost:8080/api` e ajuste `REACT_APP_API_URL`.
+
+```bash
+npm start
+```
+
+A loja abre em `http://localhost:3000`.
+
+## API REST
+
+| Método | Endpoint | Finalidade |
+|---|---|---|
+| GET | `/api/health` | Estado da API |
+| GET | `/api/produtos` | Lista produtos ativos |
+| GET | `/api/produtos?categoria=Casa` | Filtra por categoria |
+| GET | `/api/produtos?busca=fone` | Busca por nome, descrição ou categoria |
+| GET | `/api/produtos/{id}` | Detalha um produto |
+| POST | `/api/produtos` | Cadastra produto |
+| PUT | `/api/produtos/{id}` | Atualiza produto |
+| DELETE | `/api/produtos/{id}` | Desativa produto (exclusão lógica) |
+| POST | `/api/pedidos` | Registra pedido e baixa estoque em transação |
+| GET | `/api/pedidos?email=cliente@email.com` | Histórico do cliente por e-mail |
+| GET | `/api/pedidos/{codigo}?email=cliente@email.com` | Detalha pedido do cliente |
+
+### Exemplo de criação de pedido
+
+```json
+{
+  "cliente": {
+    "nome": "Ana Souza",
+    "email": "ana@example.com",
+    "telefone": "16999990000",
+    "documento": "12345678901",
+    "cep": "13560000",
+    "rua": "Rua das Flores",
+    "numero": "100",
+    "bairro": "Centro",
+    "cidade": "São Carlos",
+    "estado": "SP"
+  },
+  "formaPagamento": "PIX",
+  "itens": [
+    { "produtoId": 1, "quantidade": 2 }
+  ]
+}
+```
+
+Formas aceitas: `PIX`, `CARTAO_CREDITO` e `BOLETO`. O checkout salva a modalidade escolhida, o cliente, os itens, os valores e a baixa do estoque na mesma transação. O frete segue a regra exibida no frontend: grátis a partir de R$ 299,00; abaixo disso, R$ 14,90.
+
+## Decisões técnicas
+
+- Entidades persistidas: `Produto`, `Cliente`, `Pedido` e `ItemPedido`.
+- Valores monetários persistidos em `DECIMAL(10,2)` / `BigDecimal`.
+- `Pedido -> Cliente`: `ManyToOne`, sem cascade.
+- `Pedido -> ItemPedido`: `OneToMany`, `CascadeType.ALL` e `orphanRemoval=true`.
+- Repositórios estendem `JpaRepository`; consultas de histórico usam `@EntityGraph` para carregar cliente, itens e produtos sem depender de Open Session in View.
+- Regras de criação do pedido, cálculo de frete e baixa de estoque ficam no serviço com `@Transactional`.
+- O carrinho permanece no `localStorage`; catálogo, clientes e pedidos são obtidos/persistidos pela API.
+- O histórico solicita o e-mail usado no checkout para filtrar os pedidos.
+
+## Limites antes de publicar em produção
+
+Este é um projeto acadêmico funcional para desenvolvimento local. A seleção de Pix/cartão/boleto ainda não captura nem confirma dinheiro: é necessário integrar um PSP/gateway e implementar callbacks/webhooks. Também é necessário adicionar autenticação/autorização administrativa para proteger os endpoints de escrita de produtos, autorização de acesso ao histórico, proteção contra abuso, HTTPS, política de privacidade e testes de integração em ambiente MySQL. Não use dados reais de cartão nesta versão.
+
+## Documentação de migração
+
+- `docs/REGISTRO_MIGRACAO_AULA14.md`
+- `docs/CHECKLIST_AULA14_AULA15.md`
+- `docs/API_E_INTEGRACAO.md`
